@@ -69,15 +69,22 @@
 
     // Translation examples: original recording vs the translated (regenerated) result.
     translation: [
-      { id: "diary", lang: "", original: "media/diary_base.mp4",  originalPoster: "media/posters/diary_base.jpg",  generated: "media/diary_final.mp4",  generatedPoster: "media/posters/diary_final.jpg" },
-      { id: "henry", lang: "", original: "media/henry_base.mp4",  originalPoster: "media/posters/henry_base.jpg",  generated: "media/henry_final.mp4",  generatedPoster: "media/posters/henry_final.jpg" },
-      { id: "noah",  lang: "", original: "media/noah_base.mp4",   originalPoster: "media/posters/noah_base.jpg",   generated: "media/noah_final.mp4",   generatedPoster: "media/posters/noah_final.jpg" }
+      { id: "diary",    lang: "Russian",    original: "media/diary_en.mp4",    generated: "media/diary_translated.mp4" },
+      { id: "eilish",   lang: "Romanian",   original: "media/eilish_en.mp4",   generated: "media/eilish_translated.mp4" },
+      { id: "henry",    lang: "Polish",     original: "media/henry_en.mp4",    generated: "media/henry_translated.mp4" },
+      { id: "jensen",   lang: "Portuguese", original: "media/jensen_en.mp4",   generated: "media/jensen_translated.mp4" },
+      { id: "margot",   lang: "Bulgarian",  original: "media/margot_en.mp4",   generated: "media/margot_translated.mp4" },
+      { id: "michelle", lang: "Korean",     original: "media/michelle_en.mp4", generated: "media/michelle_translated.mp4" }
     ]
   };
 
   // Tiles whose transcript/edits can be filled from media/transcripts.json.
   var REGISTRY = [];
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Videos are served from the GCS bucket.
+  var MEDIA_BASE = "https://storage.googleapis.com/lyrebird-research-web-demos/video-regenerate/";
+  function mediaUrl(p) { return MEDIA_BASE + String(p).replace(/^media\//, ""); }
 
   /* --------------------------------------------------------------- */
   function escapeHtml(s) {
@@ -142,6 +149,7 @@
    * ------------------------------------------------------------- */
   function loadTileSource(tile, src) {
     if (!src) return;
+    src = mediaUrl(src);
     var video = tile.querySelector(".video-tile__video");
     var source = video.querySelector("source");
     var probe = document.createElement("video");
@@ -482,8 +490,8 @@
       panel.setAttribute("data-i", String(i));
       panel.innerHTML =
         '<div class="trans-pair">' +
-          transTile(ex.original, ex.originalPoster, "Original", false) +
-          transTile(ex.generated, ex.generatedPoster, "Translated · generated", true) +
+          transTile(ex.original, ex.originalPoster, "Original · English", false) +
+          transTile(ex.generated, ex.generatedPoster, "Translated · " + (ex.lang || "generated"), true) +
         "</div>";
       stageEl.appendChild(panel);
     });

@@ -1,7 +1,7 @@
 {
   "_comment": "MANUAL OVERRIDES — edit these by hand. Layered on top of auto-generated transcripts.json (overrides win, per field); the transcription script never touches this file, so edits survive re-runs. Markers: [+regenerated words+], [-original words-]. 'edits' are [startSec, endSec] regenerated spans (a clip can have several). For a fully-regenerated clip, wrap the whole transcript in [+ +] (and original in [- -]) and use one span. The jumpcut entries below are keyed by the 'with smoothing' filename; wrap the bridge words in [+ +].",
   "michelle_regen.mp4": {
-    "transcript": "[-I started really trying to listen to that self -interested part of me, you know?-][+I really started trying to listen to myself.+] It's like, what made me happy? I never asked myself [-that. I always did what I thought I-][+that. I always did what I thought I+] was supposed to do. And making money was one of the things that you were supposed to do if you were anyone who had an opportunity [-to get an Ivy League education.-][+to go to Harvard or Princeton.+] That was really all they talked about. That's all they showed you.",
+    "transcript": "[-I started really trying to listen to that self -interested part of me, you know?-][+I really started trying to listen to myself.+] It's like, what made me happy? I never asked myself [-that. I als- I always did what I thought I-][+that. I always did what I thought I+] was supposed to do. And making money was one of the things that you were supposed to do if you were anyone who had an opportunity [-to get an Ivy League education.-][+to go to Harvard or Princeton.+] That was really all they talked about. That's all they showed you.",
     "edits": [[0.0, 2.7], [6.2, 8.0], [16.4, 18.1]]
   },
   "margot_regen.mp4": {

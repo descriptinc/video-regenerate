@@ -36,8 +36,8 @@
         <p class="spotlight__kicker">Translation</p>
         <div class="spotlight__frame">
           <div class="video-tile">
-            <video class="video-tile__video" playsinline preload="metadata" poster="media/posters/henry_final.jpg">
-              <source data-srcref="media/henry_final.mp4" type="video/mp4" />
+            <video class="video-tile__video" playsinline preload="metadata">
+              <source data-srcref="media/henry_translated.mp4" type="video/mp4" />
             </video>
             <div class="video-tile__placeholder" aria-hidden="true">
               <div class="ph-face"><span class="ph-face__head"></span><span class="ph-face__mouth"></span></div>
@@ -92,29 +92,6 @@
       said while the speaker's identity, lighting, teeth, and the boundary to untouched video stay
       put. It powers lip-sync for editing and translation in Descript.
     </p>
-  </section>
-
-  <!-- ABSTRACT -->
-  <section class="section" id="abstract">
-    <div class="section__head"><h2>Abstract</h2></div>
-    <div class="prose">
-      <p>
-        New audio implies new lower-face video: when the words change, the mouth has to change with
-        them. <strong>Video Regenerate</strong> reframes lip-sync as <em>conditional video
-        generation</em>. Given audio, the model regenerates the lower face so the lips follow what's
-        being said, while identity, lighting, teeth, and the boundaries to untouched video are
-        preserved.
-      </p>
-      <p>
-        The system has two stages. A <strong>causal 3D video codec</strong> compresses footage into
-        a compact stream of continuous latent frames, and a <strong>flow-matching transformer</strong>
-        generates new lower-face latents conditioned on the audio and a handful of reference frames.
-        One model covers two settings. <strong>Imputation</strong> regenerates a span inside an
-        existing video, which powers <strong>Video Regenerate</strong> editing.
-        <strong>Translation</strong> synthesizes the full performance from references plus new
-        audio. There are no per-identity models and no fine-tuning.
-      </p>
-    </div>
   </section>
 
   <!-- METHOD (the lip-sync model) -->
@@ -258,17 +235,6 @@
           round it out, removing a class of intermittent artifacts at long streaming context.
         </p>
       </div>
-      <figure class="denoise col-fig">
-        <div class="denoise__row" id="denoiseRow"></div>
-        <div class="denoise__controls">
-          <button id="denoiseRun" class="btn btn--sm">▶ Run denoising</button>
-          <div class="denoise__step">step <span id="denoiseStep">0</span> / <span id="denoiseMax">8</span></div>
-        </div>
-        <figcaption class="denoise__cap">
-          Upper-face and reference latents stay fixed; lower-face latents start as noise and are
-          refined toward frames that match the audio.
-        </figcaption>
-      </figure>
     </div>
 
   </section>
@@ -297,6 +263,7 @@
       <div class="paper-callout__links">
         <a class="btn btn--sm" href="https://descriptinc.github.io/uvm-v2/" target="_blank" rel="noopener">Audio Regenerate ↗</a>
         <a class="btn btn--sm btn--ghost" href="https://arxiv.org/abs/2605.10084" target="_blank" rel="noopener">PoDAR paper ↗</a>
+        <a class="btn btn--sm btn--ghost" href="https://descriptinc.github.io/jumpcut-smoothing/">Jumpcut Smoothing →</a>
       </div>
     </aside>
   </section>
