@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video Regenerate — Audio-Driven Lip-Sync for Editing &amp; Translation</title>
+  <meta name="description" content="An audio-driven lip-sync model that regenerates the lower face from new audio — the model behind word-level video editing and lip-synced translation in Descript." />
+  <link rel="icon" type="image/png" sizes="96x96" href="https://static-cdn.descript.com/web/icons/favicon-96x96.png" />
+  <link rel="icon" type="image/svg+xml" href="https://static-cdn.descript.com/web/icons/favicon.svg" />
+  <link rel="shortcut icon" href="https://static-cdn.descript.com/web/icons/favicon.ico" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero__inner">
+      <h1 class="hero__title">Video Regenerate</h1>
+      <p class="hero__tagline">An audio-driven lip-sync model — it regenerates the lower face from new audio, <em>powering video editing and translation</em></p>
+      <div class="authors">
+        <span>Xingzhe He</span>
+        <span>Matthew Bendel</span>
+        <span>Stephen W. Bailey</span>
+        <span>Mithilesh Vaidya</span>
+        <span>Sumukh Badam</span>
+        <span>Geoffry Berlin</span>
+        <span>Keith Simmons</span>
+        <span>Vicki Anand</span>
+        <span>Jose Sotelo</span>
+      </div>
+      <p class="affiliations">Descript, Inc.</p>
+    </div>
+
+    <!-- joint hero: editing demo + translation demo -->
+    <div class="hero-duo">
+      <figure class="spotlight" id="hero-trans">
+        <p class="spotlight__kicker">Translation — spot the dub</p>
+        <div class="spotlight__frame">
+          <div class="video-tile">
+            <video class="video-tile__video" playsinline preload="metadata" poster="media/posters/henry_final.jpg">
+              <source data-srcref="media/henry_final.mp4" type="video/mp4" />
+            </video>
+            <div class="video-tile__placeholder" aria-hidden="true">
+              <div class="ph-face"><span class="ph-face__head"></span><span class="ph-face__mouth"></span></div>
+              <p>Talking-head clip</p>
+            </div>
+            <button class="video-tile__play" type="button" aria-label="Play clip">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+            </button>
+            <div class="scrubber"><div class="scrubber__track">
+              <div class="scrubber__regions"></div>
+              <div class="scrubber__progress"></div>
+            </div></div>
+          </div>
+        </div>
+        <figcaption class="spotlight__caption">
+          <span>Can you spot the dub?</span>
+          <span class="spotlight__hint">translated &amp; re-synced</span>
+        </figcaption>
+      </figure>
+
+      <figure class="spotlight" id="hero-demo" data-reveal-root>
+        <p class="spotlight__kicker">Editing — find the edit</p>
+        <div class="spotlight__frame">
+          <div class="video-tile">
+            <video class="video-tile__video" playsinline preload="metadata" poster="">
+              <source data-srcref="" type="video/mp4" />
+            </video>
+            <div class="video-tile__placeholder" aria-hidden="true">
+              <div class="ph-face"><span class="ph-face__head"></span><span class="ph-face__mouth"></span></div>
+              <p>Talking-head clip</p>
+            </div>
+            <button class="video-tile__play" type="button" aria-label="Play clip">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+            </button>
+            <div class="scrubber"><div class="scrubber__track">
+              <div class="scrubber__regions"></div>
+              <div class="scrubber__progress"></div>
+            </div></div>
+            <span class="region-badge">regenerated frames</span>
+          </div>
+        </div>
+        <figcaption class="spotlight__caption">
+          <span>Can you see the edit?</span>
+          <button class="reveal-btn" type="button" data-target="hero-demo">Reveal edit</button>
+        </figcaption>
+        <div class="transcript transcript--center" data-transcript hidden></div>
+      </figure>
+    </div>
+
+    <p class="hero__sub">
+      New audio means new lower-face video. The model generates a mouth that matches what's being
+      said while the speaker's identity, lighting, teeth, and the boundary to untouched video stay
+      put. It powers lip-sync for editing and translation in Descript.
+    </p>
+  </section>
+
+  <!-- ABSTRACT -->
+  <section class="section" id="abstract">
+    <div class="section__head"><h2>Abstract</h2></div>
+    <div class="prose">
+      <p>
+        New audio implies new lower-face video: when the words change, the mouth has to change with
+        them. <strong>Video Regenerate</strong> reframes lip-sync as <em>conditional video
+        generation</em>. Given audio, the model regenerates the lower face so the lips follow what's
+        being said, while identity, lighting, teeth, and the boundaries to untouched video are
+        preserved.
+      </p>
+      <p>
+        The system has two stages. A <strong>causal 3D video codec</strong> compresses footage into
+        a compact stream of continuous latent frames, and a <strong>flow-matching transformer</strong>
+        generates new lower-face latents conditioned on the audio and a handful of reference frames.
+        One model covers two settings: <strong>imputation</strong> — regenerate a span inside an
+        existing video, which powers <strong>Video Regenerate</strong> editing — and
+        <strong>translation</strong> — synthesize the full performance from references plus new
+        audio. There are no per-identity models and no fine-tuning.
+      </p>
+    </div>
+  </section>
+
+  <!-- METHOD (the lip-sync model) -->
+  <section class="section" id="method">
+    <div class="section__head"><h2>The model</h2></div>
+    <p class="prose prose--lead">
+      Generation happens in a learned latent space. The <strong>codec</strong> defines that space;
+      the <strong>generator</strong> paints the lower face inside it.
+    </p>
+
+    <!-- Pipeline -->
+    <figure class="pipeline" id="pipeline">
+      <div class="pipeline__stage">
+        <div class="pipeline__icon">
+          <svg viewBox="0 0 48 28" width="100%" height="44" aria-hidden="true">
+            <rect x="1" y="3" width="46" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="1.2"/>
+            <line x1="12" y1="3" x2="12" y2="25" stroke="currentColor" stroke-width="1" opacity=".5"/>
+            <line x1="24" y1="3" x2="24" y2="25" stroke="currentColor" stroke-width="1" opacity=".5"/>
+            <line x1="36" y1="3" x2="36" y2="25" stroke="currentColor" stroke-width="1" opacity=".5"/>
+            <circle cx="6.5" cy="10" r="1.6" fill="currentColor"/>
+            <circle cx="18.5" cy="10" r="1.6" fill="currentColor"/>
+            <circle cx="30.5" cy="10" r="1.6" fill="currentColor"/>
+            <circle cx="42.5" cy="10" r="1.6" fill="currentColor"/>
+            <path d="M4 18 q2.5 2.4 5 0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M16 18 q2.5 2.4 5 0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M28 18 q2.5 2.4 5 0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M40 18 q2.5 2.4 5 0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="pipeline__cap">Video in</span>
+      </div>
+      <div class="pipeline__arrow">→</div>
+      <div class="pipeline__stage">
+        <div class="pipeline__icon pipeline__grid" id="latentGrid"></div>
+        <span class="pipeline__cap">Latent frames</span>
+      </div>
+      <div class="pipeline__arrow">→</div>
+      <div class="pipeline__stage pipeline__stage--model">
+        <div class="pipeline__sideins">
+          <div class="pipeline__textin">
+            <span class="pipeline__textin-tag">Audio in</span>
+            <span class="pipeline__textin-words">
+              <svg viewBox="0 0 64 12" width="64" height="12" aria-hidden="true"><polyline points="0,6 4,3 8,9 12,2 16,10 20,4 24,8 28,3 32,9 36,5 40,8 44,2 48,10 52,4 56,8 60,5 64,6" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+            </span>
+          </div>
+          <div class="pipeline__textin">
+            <span class="pipeline__textin-tag">References</span>
+            <span class="pipeline__textin-words">a few frames of you</span>
+          </div>
+        </div>
+        <div class="pipeline__down" aria-hidden="true">↓</div>
+        <div class="pipeline__model"><span>Generator</span></div>
+        <span class="pipeline__cap">Flow-matching transformer</span>
+      </div>
+      <div class="pipeline__arrow">→</div>
+      <div class="pipeline__stage">
+        <div class="pipeline__icon pipeline__grid pipeline__grid--gen" id="genGrid"></div>
+        <span class="pipeline__cap">Lower-face latents</span>
+      </div>
+      <div class="pipeline__arrow">→</div>
+      <div class="pipeline__stage">
+        <div class="pipeline__icon">
+          <svg viewBox="0 0 48 28" width="100%" height="44" aria-hidden="true">
+            <rect x="1" y="3" width="46" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="1.2"/>
+            <line x1="12" y1="3" x2="12" y2="25" stroke="currentColor" stroke-width="1" opacity=".5"/>
+            <line x1="24" y1="3" x2="24" y2="25" stroke="currentColor" stroke-width="1" opacity=".5"/>
+            <line x1="36" y1="3" x2="36" y2="25" stroke="currentColor" stroke-width="1" opacity=".5"/>
+            <circle cx="6.5" cy="10" r="1.6" fill="currentColor"/>
+            <circle cx="18.5" cy="10" r="1.6" fill="currentColor"/>
+            <circle cx="30.5" cy="10" r="1.6" fill="currentColor"/>
+            <circle cx="42.5" cy="10" r="1.6" fill="currentColor"/>
+            <g class="pl-edit">
+              <path d="M4 18 q2.5 2.4 5 0"/>
+              <path d="M16 18 q2.5 2.4 5 0"/>
+              <path d="M28 18 q2.5 2.4 5 0"/>
+              <path d="M40 18 q2.5 2.4 5 0"/>
+            </g>
+          </svg>
+        </div>
+        <span class="pipeline__cap">Video out</span>
+      </div>
+    </figure>
+
+    <h3 class="subhead">Component A — The Codec</h3>
+    <div class="cols">
+      <div class="col-text">
+        <p>
+          A <strong>causal 3D VAE</strong> compresses chunks of video frames into a short sequence of
+          <strong>continuous latent frames</strong>. Convolutions are causal in time, so the codec
+          supports streaming — frames can be encoded and decoded as they arrive. The
+          <strong>same encoder handles video and reference images</strong>, which puts references and
+          content in one shared latent space; that's what lets the generator concatenate them directly.
+          An auxiliary head <strong>aligns the latents with DINO features</strong>, anchoring the
+          representation to semantic structure that helps both reconstruction and generation downstream.
+        </p>
+        <p>
+          Getting the codec right took most of the project's effort, because what the generator can
+          learn is bounded by how modelable the latent space is. Four choices mattered:
+          <strong>continuous latents over discrete</strong> — a discrete codec's reconstruction ceiling
+          kept breaking the system; <strong>a high-spatial-compression backbone</strong> with DCAE
+          residual blocks for better gradient flow at aggressive compression targets;
+          <strong>RMSNorm over GroupNorm</strong> — GroupNorm leaks future-frame statistics across the
+          causal boundary, and an entire class of boundary artifacts disappeared when it went; and the
+          DINO alignment above.
+        </p>
+        <p>
+          The codec is trained with <strong>mouth-weighted reconstruction</strong> — pixel and
+          perceptual losses with extra weight on the mouth region, which is what gets teeth right
+          (and, surprisingly, also helps the generator) — plus adversarial losses from
+          <strong>full-frame and mouth-crop discriminators</strong>, the representation-alignment loss,
+          and a KL term annealed in so the model isn't over-regularized while reconstruction is the
+          priority.
+        </p>
+      </div>
+    </div>
+
+    <h3 class="subhead">Component B — The Generator</h3>
+    <div class="cols">
+      <div class="col-text">
+        <p>
+          A transformer trained with <strong>flow matching</strong> learns to turn noise into clean
+          lower-face latents. There's no exotic architecture: all conditioning —
+          surrounding video latents, reference frames, audio — is <strong>concatenated into a single
+          stream</strong> and fed to a standard transformer. The cleverness is in how the inputs are
+          presented, not in the network.
+        </p>
+        <p>
+          Audio is encoded through <strong>Whisper</strong> and compressed to a fixed-length sequence
+          aligned to the latent timeline — raw audio embeddings are too long to attend over directly.
+          Reference frames, selected from the video itself, carry identity: timbre of the face, so to
+          speak — skin, teeth, lighting. Training uses <strong>velocity prediction with masked
+          supervision</strong>: the loss is computed only on the lower-face region. At inference,
+          <strong>3-way classifier-free guidance</strong> over audio and appearance trades off lip
+          accuracy against visual fidelity independently.
+        </p>
+        <p>
+          The mechanism that makes all of this honest is <strong>aggressive, independent dropout</strong>
+          on the previous frame and the references. Without it the model collapses to copying — the
+          output looks plausible and stops responding to audio. Dropping each conditioning stream
+          separately and often forces the model to actually listen. <strong>Attention sinks</strong>
+          round it out, removing a class of intermittent artifacts at long streaming context.
+        </p>
+      </div>
+      <figure class="denoise col-fig">
+        <div class="denoise__row" id="denoiseRow"></div>
+        <div class="denoise__controls">
+          <button id="denoiseRun" class="btn btn--sm">▶ Run denoising</button>
+          <div class="denoise__step">step <span id="denoiseStep">0</span> / <span id="denoiseMax">8</span></div>
+        </div>
+        <figcaption class="denoise__cap">
+          Upper-face and reference latents stay fixed; lower-face latents start as noise and are
+          refined toward frames that match the audio.
+        </figcaption>
+      </figure>
+    </div>
+
+  </section>
+
+  <!-- VIDEO REGENERATE (editing feature) -->
+  <section class="section" id="editing">
+    <div class="section__head"><h2>Video Regenerate</h2></div>
+    <p class="prose prose--lead">
+      Imputation in an existing video: regenerate a span so the lips follow new audio, and the rest
+      of the take carries through untouched. <strong>Pick a clip, watch the mouth</strong>, then hit
+      <em>Reveal edit</em> to see which frames were regenerated.
+    </p>
+
+    <div class="tabbed" id="regen">
+      <div class="tabs" id="regen-tabs" role="tablist" aria-label="Editing examples"></div>
+      <div class="tab-stage" id="regen-stage"></div>
+    </div>
+
+    <aside class="paper-callout paper-callout--wide">
+      <div class="paper-callout__tag">Companion work · Audio</div>
+      <p class="paper-callout__title">The edited audio comes from Audio&nbsp;Regenerate</p>
+      <p class="paper-callout__authors">
+        When you change a word, the new speech is produced by Audio Regenerate, our companion model
+        for seamless audio editing. The lips here are synced to that regenerated audio.
+      </p>
+      <div class="paper-callout__links">
+        <a class="btn btn--sm" href="https://descriptinc.github.io/uvm-v2/" target="_blank" rel="noopener">Audio Regenerate ↗</a>
+        <a class="btn btn--sm btn--ghost" href="https://arxiv.org/abs/2605.10084" target="_blank" rel="noopener">PoDAR paper ↗</a>
+      </div>
+    </aside>
+  </section>
+
+  <!-- TRANSLATION (feature) -->
+  <section class="section section--alt" id="translation">
+    <div class="section__head"><h2>Translation</h2></div>
+    <p class="prose prose--lead">
+      Synthesize the full performance from references plus new audio: the same speaker, same
+      lighting, a new language. Each pair shows an original recording and its translated version —
+      <strong>watch the mouth.</strong>
+    </p>
+
+    <div class="tabbed" id="translation-ex">
+      <div class="tabs" id="translation-tabs" role="tablist" aria-label="Translation examples"></div>
+      <div class="tab-stage" id="translation-stage"></div>
+    </div>
+  </section>
+
+  <!-- IMPACT -->
+  <section class="section" id="impact">
+    <div class="section__head"><h2>Impact</h2></div>
+    <div class="impact-cards">
+      <article class="impact-card">
+        <h3>Edit without re-shooting</h3>
+        <p>
+          Change a word in the transcript and the lower face follows the new audio. Fixing a flubbed
+          line becomes a text edit, not a second take.
+        </p>
+      </article>
+      <article class="impact-card">
+        <h3>Speak every language</h3>
+        <p>
+          Translation generates a matching performance: the mouth follows the dubbed audio while the
+          speaker stays themselves. The dub stops looking like a dub.
+        </p>
+      </article>
+      <article class="impact-card">
+        <h3>Zero-shot</h3>
+        <p>
+          No per-identity models, no fine-tuning. Identity, lighting, and teeth come from a handful of
+          reference frames taken from the video itself.
+        </p>
+      </article>
+    </div>
+    <p class="prose impact-note">
+      We build this with <strong>consent and privacy</strong> at the center. It exists to translate
+      and repair your own recordings, not to put words in someone else's mouth.
+    </p>
+  </section>
+
+  <!-- CITATION -->
+  <section class="section section--cite" id="citation">
+    <div class="section__head"><h2>Citation</h2></div>
+    <p class="prose">If you reference this work, please cite:</p>
+    <div class="cite-block">
+      <button class="cite-copy" type="button" id="cite-copy">Copy</button>
+      <pre id="cite-text">@misc{he2026videoregenerate,
+  title         = {Video Regenerate: Audio-Driven Lip-Sync for Editing and Translation},
+  author        = {Xingzhe He and Matthew Bendel and Stephen W. Bailey and
+                   Mithilesh Vaidya and Sumukh Badam and Geoffry Berlin and
+                   Keith Simmons and Vicki Anand and Jose Sotelo},
+  year          = {2026},
+  howpublished  = {Descript, Inc.},
+  url           = {https://www.descript.com}
+}</pre>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>Descript, Inc. · Video Regenerate project page</p>
+    <p class="footer__muted">
+      © 2026 Descript, Inc. ·
+      <a href="https://descriptinc.github.io/jumpcut-smoothing/">Jumpcut Smoothing</a> ·
+      <a href="https://descriptinc.github.io/uvm-v2/" target="_blank" rel="noopener">Audio Regenerate ↗</a> ·
+      <a href="#top">Back to top ↑</a>
+    </p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+{
+  "_comment": "MANUAL OVERRIDES — edit these by hand. Layered on top of auto-generated transcripts.json (overrides win, per field); the transcription script never touches this file, so edits survive re-runs. Markers: [+regenerated words+], [-original words-]. 'edits' are [startSec, endSec] regenerated spans (a clip can have several). For a fully-regenerated clip, wrap the whole transcript in [+ +] (and original in [- -]) and use one span. The jumpcut entries below are keyed by the 'with smoothing' filename; wrap the bridge words in [+ +].",
+  "michelle_regen.mp4": {
+    "transcript": "[-I started really trying to listen to that self -interested part of me, you know?-][+I really started trying to listen to myself.+] It's like, what made me happy? I never asked myself [-that. I always did what I thought I-][+that. I always did what I thought I+] was supposed to do. And making money was one of the things that you were supposed to do if you were anyone who had an opportunity [-to get an Ivy League education.-][+to go to Harvard or Princeton.+] That was really all they talked about. That's all they showed you.",
+    "edits": [[0.0, 2.7], [6.2, 8.0], [16.4, 18.1]]
+  },
+  "margot_regen.mp4": {
+    "transcript": "No, even me. We would kind of like, because it was COVID, so they were writing it during COVID, we [-would do, you know, talk over Zoom and check in and be like, how you guys going?-][+would talk over Zoom all the time to check in.+]",
+    "edits": [[5.1, 6.82]]
+  },
+  "jensen_regen.mp4": {
+    "transcript": "actually look up search and then the search [-becomes its ground truth-][+becomes its ground truth.+] And between that it could reason about [-how to produce the answer that you're asking for.-][+how to produce the answer for you.+] And so the first part is a generative AI. And the second part is ground truth. Okay.",
+    "edits": [[2.1, 4.0], [7.1, 9.6]]
+  },
+  "noah_regen.mp4": {
+    "transcript": "I think when I looked at how I saw relationships and love in that way [-I never saw it as like a prison, but in a similar way, I think in a way that sort of informed my avoidance.-][+it was like I never saw it as a prison but it was+] it was more me realizing I don't have an opportunity or I'll never have an opportunity [+desire or need+] to hurt you if I don't fully give to you.",
+    "edits": [[4.06, 8.9], [14.52, 15.96]]
+  },
+  "michael_regen.mp4": {
+    "transcript": "No, no, I mean, I've met him several times. Like, you know, [-we've got these Forrest Gump things that-][+we've got these Forrest Gump things.+] We were around during all these things. I was doing extra work on Saturday Night Live when Chris Rock was on there. [-he wouldn't remember that.-][+He wouldn't remember that though.+]",
+    "edits": [[3.0, 5.1], [12.9, 14.9]]
+  },
+  "eilish_regen_2.mp4": {
+    "transcript": "But dude, this Dubai chocolate is fire. Also, [-sorry internet. I know it's cringe,-][+sorry, I know it's cringe,+] but it's so delicious. It is literally delicious.",
+    "edits": [[3.1, 5.1]]
+  },
+  "watson_regen.mp4": {
+    "transcript": "I purport to be someone that cares about the world and about the planet and sustainability and, you know, there are some things I was doing. Was it enough [-By my own standards, not by anyone else's, just by my own, probably not.-][+by my own standards? Probably not.+]",
+    "edits": [[9.8, 12.1]]
+  },
+  "mrbeast_regen.mp4": {
+    "transcript": "[-I just want to be successful.-][+I just want to be successful.+] I want to build businesses. And so it was like, bless her heart. Luckily it worked out. So now I spoiled her. She's great. She has her second home. [-Anything she could ever want, she has. And so the first thing I did was take, you know, start paying my mom,-][+She has everything she could want. My goal was to+] take care of her once I started making money because she gave everything to like give me where I [-am and I wouldn't be where I am now.-][+am and I wouldn't be here without her.+]",
+    "edits": [[0.0, 1.4], [8.3, 10.6], [15.3, 17.0]]
+  },
+  "trejo_regen.mp4": {
+    "transcript": "never have been, right? I know, I grew up with all them guys. We were all in Tracy and Soledad together, [-I never joined boxing kept-][+but I worked hard and boxing kept+] me out of everything, you know.",
+    "edits": [[6.0, 7.4]]
+  },
+  "zuckerberg_regen.mp4": {
+    "transcript": "extreme version of this is wanting force feedback, right? So I mean, like, for doing a lot of sports, right, [-we can kind of do a good approximation of like boxing today,-][+we can do an okay approximation of boxing today,+] where you get, like, good feedback on your hands, but it would be hard to do a virtual reality version of jiu -jitsu [-where you're like grappling with someone and-][+where you're grappling with someone and+] you need, like, real kind of force feedback on it.",
+    "edits": [[5.7, 8.3], [14.6, 16.6]]
+  },
+  "yifei_liu_regen.mp4": {
+    "transcript": "I think it's just proud to be [-one of everybody, because-][+one of everybody involved in making this because+] as I said the spirit is always there, you know, to show it on big screen is our honor.",
+    "edits": [[2.5, 5.5]]
+  },
+  "henry_regen_1.mp4": {
+    "transcript": "it does have an impact on a human being because you didn't have [+a normal young life. It's not the same.+] What you're exposed to right from the start is very difficult to deal with.",
+    "edits": [[4.1, 6.9]]
+  },
+  "jacky_chen_regen_1.mp4": {
+    "transcript": "Last, not least, a million thanks to all my friends, fans around the world, because you, [+I continue making movies for kicking+] and punching, keep breaking my bones. Thank you so much. Thank you, Oscar!",
+    "edits": [[7.6, 9.4]]
+  },
+  "diary_regen_1.mp4": {
+    "transcript": "friend in the in our team here is French [+and he was with us in Paris when we first met.+] And he said, if you go to Claire Fontaine, your chance of becoming a professional footballer is like 95%.",
+    "edits": [[2.2, 4.1]]
+  }
+}
