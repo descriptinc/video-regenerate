@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Video Regenerate — Audio-Driven Lip-Sync for Editing &amp; Translation</title>
-  <meta name="description" content="An audio-driven lip-sync model that regenerates the lower face from new audio — the model behind word-level video editing and lip-synced translation in Descript." />
+  <title>Video Regenerate: Audio-Driven Lip-Sync for Editing &amp; Translation</title>
+  <meta name="description" content="An audio-driven lip-sync model that regenerates the lower face from new audio. It powers word-level video editing and lip-synced translation in Descript." />
   <link rel="icon" type="image/png" sizes="96x96" href="https://static-cdn.descript.com/web/icons/favicon-96x96.png" />
   <link rel="icon" type="image/svg+xml" href="https://static-cdn.descript.com/web/icons/favicon.svg" />
   <link rel="shortcut icon" href="https://static-cdn.descript.com/web/icons/favicon.ico" />
@@ -15,7 +15,7 @@
   <section class="hero" id="top">
     <div class="hero__inner">
       <h1 class="hero__title">Video Regenerate</h1>
-      <p class="hero__tagline">An audio-driven lip-sync model — it regenerates the lower face from new audio, <em>powering video editing and translation</em></p>
+      <p class="hero__tagline">An audio-driven lip-sync model that regenerates the lower face from new audio, <em>powering video editing and translation</em></p>
       <div class="authors">
         <span>Xingzhe He</span>
         <span>Matthew Bendel</span>
@@ -33,7 +33,7 @@
     <!-- joint hero: editing demo + translation demo -->
     <div class="hero-duo">
       <figure class="spotlight" id="hero-trans">
-        <p class="spotlight__kicker">Translation — spot the dub</p>
+        <p class="spotlight__kicker">Translation</p>
         <div class="spotlight__frame">
           <div class="video-tile">
             <video class="video-tile__video" playsinline preload="metadata" poster="media/posters/henry_final.jpg">
@@ -53,13 +53,13 @@
           </div>
         </div>
         <figcaption class="spotlight__caption">
-          <span>Can you spot the dub?</span>
+          <span>The mouth follows the new language</span>
           <span class="spotlight__hint">translated &amp; re-synced</span>
         </figcaption>
       </figure>
 
       <figure class="spotlight" id="hero-demo" data-reveal-root>
-        <p class="spotlight__kicker">Editing — find the edit</p>
+        <p class="spotlight__kicker">Editing · find the edit</p>
         <div class="spotlight__frame">
           <div class="video-tile">
             <video class="video-tile__video" playsinline preload="metadata" poster="">
@@ -109,9 +109,9 @@
         The system has two stages. A <strong>causal 3D video codec</strong> compresses footage into
         a compact stream of continuous latent frames, and a <strong>flow-matching transformer</strong>
         generates new lower-face latents conditioned on the audio and a handful of reference frames.
-        One model covers two settings: <strong>imputation</strong> — regenerate a span inside an
-        existing video, which powers <strong>Video Regenerate</strong> editing — and
-        <strong>translation</strong> — synthesize the full performance from references plus new
+        One model covers two settings. <strong>Imputation</strong> regenerates a span inside an
+        existing video, which powers <strong>Video Regenerate</strong> editing.
+        <strong>Translation</strong> synthesizes the full performance from references plus new
         audio. There are no per-identity models and no fine-tuning.
       </p>
     </div>
@@ -134,10 +134,10 @@
             <line x1="12" y1="3" x2="12" y2="25" stroke="currentColor" stroke-width="1" opacity=".5"/>
             <line x1="24" y1="3" x2="24" y2="25" stroke="currentColor" stroke-width="1" opacity=".5"/>
             <line x1="36" y1="3" x2="36" y2="25" stroke="currentColor" stroke-width="1" opacity=".5"/>
-            <circle cx="6.5" cy="10" r="1.6" fill="currentColor"/>
-            <circle cx="18.5" cy="10" r="1.6" fill="currentColor"/>
-            <circle cx="30.5" cy="10" r="1.6" fill="currentColor"/>
-            <circle cx="42.5" cy="10" r="1.6" fill="currentColor"/>
+            <circle cx="4.5" cy="9.5" r="1.3" fill="currentColor"/><circle cx="8.5" cy="9.5" r="1.3" fill="currentColor"/>
+            <circle cx="16.5" cy="9.5" r="1.3" fill="currentColor"/><circle cx="20.5" cy="9.5" r="1.3" fill="currentColor"/>
+            <circle cx="28.5" cy="9.5" r="1.3" fill="currentColor"/><circle cx="32.5" cy="9.5" r="1.3" fill="currentColor"/>
+            <circle cx="40.5" cy="9.5" r="1.3" fill="currentColor"/><circle cx="44.5" cy="9.5" r="1.3" fill="currentColor"/>
             <path d="M4 18 q2.5 2.4 5 0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
             <path d="M16 18 q2.5 2.4 5 0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
             <path d="M28 18 q2.5 2.4 5 0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
@@ -182,10 +182,10 @@
             <line x1="12" y1="3" x2="12" y2="25" stroke="currentColor" stroke-width="1" opacity=".5"/>
             <line x1="24" y1="3" x2="24" y2="25" stroke="currentColor" stroke-width="1" opacity=".5"/>
             <line x1="36" y1="3" x2="36" y2="25" stroke="currentColor" stroke-width="1" opacity=".5"/>
-            <circle cx="6.5" cy="10" r="1.6" fill="currentColor"/>
-            <circle cx="18.5" cy="10" r="1.6" fill="currentColor"/>
-            <circle cx="30.5" cy="10" r="1.6" fill="currentColor"/>
-            <circle cx="42.5" cy="10" r="1.6" fill="currentColor"/>
+            <circle cx="4.5" cy="9.5" r="1.3" fill="currentColor"/><circle cx="8.5" cy="9.5" r="1.3" fill="currentColor"/>
+            <circle cx="16.5" cy="9.5" r="1.3" fill="currentColor"/><circle cx="20.5" cy="9.5" r="1.3" fill="currentColor"/>
+            <circle cx="28.5" cy="9.5" r="1.3" fill="currentColor"/><circle cx="32.5" cy="9.5" r="1.3" fill="currentColor"/>
+            <circle cx="40.5" cy="9.5" r="1.3" fill="currentColor"/><circle cx="44.5" cy="9.5" r="1.3" fill="currentColor"/>
             <g class="pl-edit">
               <path d="M4 18 q2.5 2.4 5 0"/>
               <path d="M16 18 q2.5 2.4 5 0"/>
@@ -198,13 +198,13 @@
       </div>
     </figure>
 
-    <h3 class="subhead">Component A — The Codec</h3>
+    <h3 class="subhead">Component A: The Codec</h3>
     <div class="cols">
       <div class="col-text">
         <p>
           A <strong>causal 3D VAE</strong> compresses chunks of video frames into a short sequence of
           <strong>continuous latent frames</strong>. Convolutions are causal in time, so the codec
-          supports streaming — frames can be encoded and decoded as they arrive. The
+          supports streaming. Frames can be encoded and decoded as they arrive, and the
           <strong>same encoder handles video and reference images</strong>, which puts references and
           content in one shared latent space; that's what lets the generator concatenate them directly.
           An auxiliary head <strong>aligns the latents with DINO features</strong>, anchoring the
@@ -213,17 +213,17 @@
         <p>
           Getting the codec right took most of the project's effort, because what the generator can
           learn is bounded by how modelable the latent space is. Four choices mattered:
-          <strong>continuous latents over discrete</strong> — a discrete codec's reconstruction ceiling
+          <strong>continuous latents over discrete</strong>, because a discrete codec's reconstruction ceiling
           kept breaking the system; <strong>a high-spatial-compression backbone</strong> with DCAE
           residual blocks for better gradient flow at aggressive compression targets;
-          <strong>RMSNorm over GroupNorm</strong> — GroupNorm leaks future-frame statistics across the
+          <strong>RMSNorm over GroupNorm</strong>, since GroupNorm leaks future-frame statistics across the
           causal boundary, and an entire class of boundary artifacts disappeared when it went; and the
           DINO alignment above.
         </p>
         <p>
-          The codec is trained with <strong>mouth-weighted reconstruction</strong> — pixel and
-          perceptual losses with extra weight on the mouth region, which is what gets teeth right
-          (and, surprisingly, also helps the generator) — plus adversarial losses from
+          The codec is trained with <strong>mouth-weighted reconstruction</strong> (pixel and
+          perceptual losses with extra weight on the mouth region, which is what gets teeth right,
+          and surprisingly also helps the generator), plus adversarial losses from
           <strong>full-frame and mouth-crop discriminators</strong>, the representation-alignment loss,
           and a KL term annealed in so the model isn't over-regularized while reconstruction is the
           priority.
@@ -231,28 +231,28 @@
       </div>
     </div>
 
-    <h3 class="subhead">Component B — The Generator</h3>
+    <h3 class="subhead">Component B: The Generator</h3>
     <div class="cols">
       <div class="col-text">
         <p>
           A transformer trained with <strong>flow matching</strong> learns to turn noise into clean
-          lower-face latents. There's no exotic architecture: all conditioning —
-          surrounding video latents, reference frames, audio — is <strong>concatenated into a single
+          lower-face latents. There's no exotic architecture: all the conditioning
+          (surrounding video latents, reference frames, audio) is <strong>concatenated into a single
           stream</strong> and fed to a standard transformer. The cleverness is in how the inputs are
           presented, not in the network.
         </p>
         <p>
           Audio is encoded through <strong>Whisper</strong> and compressed to a fixed-length sequence
-          aligned to the latent timeline — raw audio embeddings are too long to attend over directly.
-          Reference frames, selected from the video itself, carry identity: timbre of the face, so to
-          speak — skin, teeth, lighting. Training uses <strong>velocity prediction with masked
+          aligned to the latent timeline, since raw audio embeddings are too long to attend over directly.
+          Reference frames, selected from the video itself, carry identity: the timbre of the face, so to
+          speak, in skin, teeth, and lighting. Training uses <strong>velocity prediction with masked
           supervision</strong>: the loss is computed only on the lower-face region. At inference,
           <strong>3-way classifier-free guidance</strong> over audio and appearance trades off lip
           accuracy against visual fidelity independently.
         </p>
         <p>
           The mechanism that makes all of this honest is <strong>aggressive, independent dropout</strong>
-          on the previous frame and the references. Without it the model collapses to copying — the
+          on the previous frame and the references. Without it the model collapses to copying: the
           output looks plausible and stops responding to audio. Dropping each conditioning stream
           separately and often forces the model to actually listen. <strong>Attention sinks</strong>
           round it out, removing a class of intermittent artifacts at long streaming context.
@@ -306,8 +306,8 @@
     <div class="section__head"><h2>Translation</h2></div>
     <p class="prose prose--lead">
       Synthesize the full performance from references plus new audio: the same speaker, same
-      lighting, a new language. Each pair shows an original recording and its translated version —
-      <strong>watch the mouth.</strong>
+      lighting, a new language. Each pair shows an original recording and its translated version.
+      <strong>Watch the mouth.</strong>
     </p>
 
     <div class="tabbed" id="translation-ex">
