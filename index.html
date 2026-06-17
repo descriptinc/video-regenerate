@@ -32,32 +32,6 @@
 
     <!-- joint hero: editing demo + translation demo -->
     <div class="hero-duo">
-      <figure class="spotlight" id="hero-trans">
-        <p class="spotlight__kicker">Translation</p>
-        <div class="spotlight__frame">
-          <div class="video-tile">
-            <video class="video-tile__video" playsinline preload="metadata">
-              <source data-srcref="media/henry_translated.mp4" type="video/mp4" />
-            </video>
-            <div class="video-tile__placeholder" aria-hidden="true">
-              <div class="ph-face"><span class="ph-face__head"></span><span class="ph-face__mouth"></span></div>
-              <p>Talking-head clip</p>
-            </div>
-            <button class="video-tile__play" type="button" aria-label="Play clip">
-              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
-            </button>
-            <div class="scrubber"><div class="scrubber__track">
-              <div class="scrubber__regions"></div>
-              <div class="scrubber__progress"></div>
-            </div></div>
-          </div>
-        </div>
-        <figcaption class="spotlight__caption">
-          <span>The mouth follows the new language</span>
-          <span class="spotlight__hint">translated &amp; re-synced</span>
-        </figcaption>
-      </figure>
-
       <figure class="spotlight" id="hero-demo" data-reveal-root>
         <p class="spotlight__kicker">Editing · find the edit</p>
         <div class="spotlight__frame">
@@ -84,6 +58,32 @@
           <button class="reveal-btn" type="button" data-target="hero-demo">Reveal edit</button>
         </figcaption>
         <div class="transcript transcript--center" data-transcript hidden></div>
+      </figure>
+
+      <figure class="spotlight" id="hero-trans">
+        <p class="spotlight__kicker">Translation</p>
+        <div class="spotlight__frame">
+          <div class="video-tile">
+            <video class="video-tile__video" playsinline preload="metadata">
+              <source data-srcref="media/henry_translated.mp4" type="video/mp4" />
+            </video>
+            <div class="video-tile__placeholder" aria-hidden="true">
+              <div class="ph-face"><span class="ph-face__head"></span><span class="ph-face__mouth"></span></div>
+              <p>Talking-head clip</p>
+            </div>
+            <button class="video-tile__play" type="button" aria-label="Play clip">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+            </button>
+            <div class="scrubber"><div class="scrubber__track">
+              <div class="scrubber__regions"></div>
+              <div class="scrubber__progress"></div>
+            </div></div>
+          </div>
+        </div>
+        <figcaption class="spotlight__caption">
+          <span>The mouth follows the new language</span>
+          <span class="spotlight__hint">translated &amp; re-synced</span>
+        </figcaption>
       </figure>
     </div>
 
@@ -348,7 +348,8 @@
     <p>Descript, Inc. · Video Regenerate project page</p>
     <p class="footer__muted">
       © 2026 Descript, Inc. ·
-      <a href="https://descriptinc.github.io/jumpcut-smoothing/">Jumpcut Smoothing</a> ·
+      <!-- TODO: set to the deployed Jumpcut Smoothing URL before publishing -->
+      <a href="http://localhost:8766/">Jumpcut Smoothing</a> ·
       <a href="https://descriptinc.github.io/uvm-v2/" target="_blank" rel="noopener">Audio Regenerate ↗</a> ·
       <a href="#top">Back to top ↑</a>
     </p>

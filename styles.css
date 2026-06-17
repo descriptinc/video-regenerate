@@ -438,6 +438,22 @@ strong { font-weight: 600; }
 .reveal-btn:hover { border-color: var(--rec-red); color: var(--rec-red-dk); }
 .reveal-btn.is-active { background: var(--light-peach); color: var(--rec-red-dk); border-color: transparent; }
 
+/* Edited / Original segmented toggle (compare against ground truth) */
+.src-toggle {
+  margin-right: auto; display: inline-flex; padding: 3px; gap: 2px;
+  background: var(--canvas); border: 1px solid var(--neutral-200); border-radius: 999px;
+}
+.src-toggle__btn {
+  font-family: var(--font); font-size: 12.5px; font-weight: 600; cursor: pointer;
+  padding: 6px 14px; border-radius: 999px; border: 0; background: transparent;
+  color: var(--ink-soft); transition: background 0.18s, color 0.18s;
+}
+.src-toggle__btn:hover { color: var(--rec-red-dk); }
+.src-toggle__btn.is-active { background: #fff; color: var(--edit-maroon); box-shadow: var(--shadow); }
+/* the ground-truth footage carries no edits, so hide the markers */
+.video-tile.is-original .region-badge,
+.video-tile.is-original .scrubber__regions { display: none; }
+
 /* ---------- alt-background section (full-bleed canvas) ---------- */
 .section--alt { background: var(--canvas); max-width: none; }
 .section--alt > * { max-width: var(--maxw); margin-left: auto; margin-right: auto; }

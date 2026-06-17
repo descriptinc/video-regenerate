@@ -28,16 +28,16 @@
     },
 
     samples: [
-      { src: "media/margot_regen.mp4",     transcript: "", edits: [[2.5, 4.0]] },
-      { src: "media/jensen_regen.mp4",     transcript: "", edits: [[6.0, 9.0]] },
-      { src: "media/noah_regen.mp4",       transcript: "", edits: [[3.0, 4.5], [8.0, 10.0]] },
-      { src: "media/michael_regen.mp4",    transcript: "", edits: [[5.0, 8.0]] },
-      { src: "media/eilish_regen_2.mp4",   transcript: "", edits: [[3.0, 5.0]] },
-      { src: "media/watson_regen.mp4",     transcript: "", edits: [[4.5, 7.0]] },
-      { src: "media/mrbeast_regen.mp4",    transcript: "", edits: [[6.0, 9.0]] },
-      { src: "media/trejo_regen.mp4",      transcript: "", edits: [[3.0, 5.0]] },
-      { src: "media/zuckerberg_regen.mp4", transcript: "", edits: [[7.0, 10.0]] },
-      { src: "media/yifei_liu_regen.mp4",  transcript: "", edits: [[4.5, 7.0]] }
+      { src: "media/margot_regen.mp4",     gt: "media/margot.mp4",    transcript: "", edits: [[2.5, 4.0]] },
+      { src: "media/jensen_regen.mp4",     gt: "media/jensen.mp4",    transcript: "", edits: [[6.0, 9.0]] },
+      { src: "media/noah_regen.mp4",       gt: "media/noah.mp4",      transcript: "", edits: [[3.0, 4.5], [8.0, 10.0]] },
+      { src: "media/michael_regen.mp4",    gt: "media/michael.mp4",   transcript: "", edits: [[5.0, 8.0]] },
+      { src: "media/eilish_regen_2.mp4",   gt: "media/eilish.mp4",    transcript: "", edits: [[3.0, 5.0]] },
+      { src: "media/watson_regen.mp4",     gt: "media/watson.mp4",    transcript: "", edits: [[4.5, 7.0]] },
+      { src: "media/mrbeast_regen.mp4",    gt: "media/mrbeast.mp4",   transcript: "", edits: [[6.0, 9.0]] },
+      { src: "media/trejo_regen.mp4",      gt: "media/trejo.mp4",     transcript: "", edits: [[3.0, 5.0]] },
+      { src: "media/zuckerberg_regen.mp4", gt: "media/zuckerberg.mp4",transcript: "", edits: [[7.0, 10.0]] },
+      { src: "media/yifei_liu_regen.mp4",  gt: "media/yifei_liu.mp4", transcript: "", edits: [[4.5, 7.0]] }
     ],
 
     jumpcut: {
@@ -111,6 +111,8 @@
       track.insertBefore(cont, track.firstChild);
     }
     cont.innerHTML = "";
+    // The original (ground-truth) footage has no regenerated frames.
+    if (tile.classList.contains("is-original")) return;
     var isJc = tile.classList.contains("video-tile--jc");
     (tile._edits || []).forEach(function (pair) {
       var left = Math.max(0, Math.min(100, pair[0] / duration * 100));
@@ -140,6 +142,7 @@
 
   // Is the playhead currently inside any regenerated span?
   function isInEdit(tile, t) {
+    if (tile.classList.contains("is-original")) return false;
     return (tile._edits || []).some(function (p) { return t >= p[0] && t <= p[1]; });
   }
 
@@ -409,6 +412,29 @@
   /* ---------------------------------------------------------------
    * Video Regenerate — curated editing examples (tabbed).
    * ------------------------------------------------------------- */
+  /* ---------------------------------------------------------------
+   * Edited / Original toggle: swap the tile's footage in place so the
+   * viewer can compare the regenerated take against the ground truth.
+   * ------------------------------------------------------------- */
+  function setupSrcToggle(panel, tile, editedSrc, gtSrc) {
+    var toggle = panel.querySelector(".src-toggle");
+    if (!toggle) return;
+    var video = tile.querySelector(".video-tile__video");
+    toggle.querySelectorAll(".src-toggle__btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var mode = btn.getAttribute("data-mode");
+        var original = mode === "original";
+        if (tile.classList.contains("is-original") === original) return;
+        toggle.querySelectorAll(".src-toggle__btn").forEach(function (b) {
+          b.classList.toggle("is-active", b === btn);
+        });
+        if (video && !video.paused) { video.pause(); }
+        tile.classList.toggle("is-original", original);
+        loadTileSource(tile, original ? gtSrc : editedSrc);
+      });
+    });
+  }
+
   function buildRegen() {
     var tabsEl = document.getElementById("regen-tabs");
     var stageEl = document.getElementById("regen-stage");
@@ -440,6 +466,12 @@
           '</div>' +
         '</div>' +
         '<div class="sample__bar">' +
+          (s.gt
+            ? '<div class="src-toggle" role="group" aria-label="Compare with original footage">' +
+                '<button class="src-toggle__btn is-active" type="button" data-mode="edited">Edited</button>' +
+                '<button class="src-toggle__btn" type="button" data-mode="original">Original</button>' +
+              '</div>'
+            : '') +
           '<button class="reveal-btn" type="button">Reveal edit</button>' +
         '</div>' +
         '<div class="transcript" data-transcript hidden></div>';
@@ -448,6 +480,7 @@
       var transcriptEl = panel.querySelector("[data-transcript]");
       setEdits(tile, s.edits);
       renderTranscript(transcriptEl, s.transcript);
+      if (s.gt) { setupSrcToggle(panel, tile, s.src, s.gt); }
       REGISTRY.push({ src: s.src, tile: tile, transcriptEl: transcriptEl, opts: {} });
     });
     setupTabs(tabsEl, stageEl);
