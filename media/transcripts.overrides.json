@@ -9,7 +9,7 @@
     "edits": [[5.1, 6.82]]
   },
   "jensen_regen.mp4": {
-    "transcript": "actually look up search and then the search [-becomes its ground truth-][+becomes its ground truth.+] And between that it could reason about [-uh, what is-- how to produce the answer that you're asking for. -][+how to produce the answer for you.+] And so the first part is a generative AI. And the second part is ground truth. Okay.",
+    "transcript": "actually look up search and then the search [- becomes, uh, its ground truth. -][+becomes its ground truth.+] And between that it could reason about [-uh, what is-- how to produce the answer that you're asking for. -][+how to produce the answer for you.+] And so the first part is a generative AI. And the second part is ground truth. Okay.",
     "edits": [[2.1, 4.0], [7.1, 9.6]]
   },
   "noah_regen.mp4": {
